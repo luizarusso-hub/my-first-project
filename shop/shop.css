@@ -359,3 +359,9 @@ footer p { margin: 10px 0 0; font-size: .98rem; opacity: .85; }
 @media (max-width: 560px) { .steps li { padding-left: 54px; } .steps li::before { width: 40px; height: 40px; font-size: .95rem; } }
 @media (max-width: 560px) { .hero-book .text-link { display: none; } }
 .raven-note .key-line { margin-top: 10px; font-style: italic; font-size: 1.25rem; line-height: 1.35; color: var(--gold-light); }
+
+/* ---------- The night castle painting behind the shop pages ---------- */
+body:has(.scene.painting) { background: #324645; }
+body:has(.scene.painting)::before { background: #324645; }
+.scene.painting { background: url("img/castle-night.webp") center 38% / cover no-repeat; }
+.scene.painting::after { background: linear-gradient(rgba(7, 26, 26, .12), rgba(7, 26, 26, .35) 60%, rgba(7, 26, 26, .55)); }
