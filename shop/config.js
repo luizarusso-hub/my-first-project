@@ -6,7 +6,7 @@
 //   storefrontToken: the PUBLIC Storefront access token from the Headless channel.
 //                    Never put the PRIVATE token here: this file is public.
 window.CORVIDZZ_SHOP = {
-  storeDomain: "",
-  storefrontToken: "",
+  storeDomain: "corvidzzpuzzles.myshopify.com",
+  storefrontToken: "f9c444a38b979e2676009b4e4a85391d",
   apiVersion: "2025-07"
 };
