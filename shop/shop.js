@@ -40,8 +40,19 @@
     if (json.errors && json.errors.length) throw new Error(json.errors[0].message);
     return json.data;
   }
+  // product tags (used for the "badge: New" ribbon) need the "Read product tags" permission;
+  // if Shopify refuses them, ask again without tags so the shop still works
+  let useTags = true;
+  const fields = () => PRODUCT_FIELDS.replace("TAGS", useTags ? "tags" : "");
+  async function withFields(run) {
+    try { return await run(fields()); }
+    catch (e) {
+      if (useTags && /tags|access denied/i.test(e.message)) { useTags = false; return run(fields()); }
+      throw e;
+    }
+  }
   const PRODUCT_FIELDS = `
-    handle title descriptionHtml availableForSale tags
+    handle title descriptionHtml availableForSale TAGS
     images(first: 10) { nodes { url altText } }
     variants(first: 20) { nodes { id title availableForSale price { amount currencyCode } } }`;
 
@@ -68,12 +79,12 @@
 
   async function getProducts() {
     if (!CONNECTED) return window.CORVIDZZ_SAMPLE_PRODUCTS || [];
-    const data = await shopify(`{ products(first: 50, sortKey: BEST_SELLING) { nodes { ${PRODUCT_FIELDS} } } }`);
+    const data = await withFields((f) => shopify(`{ products(first: 50, sortKey: BEST_SELLING) { nodes { ${f} } } }`));
     return data.products.nodes.map(fromShopify);
   }
   async function getProduct(handle) {
     if (!CONNECTED) return (window.CORVIDZZ_SAMPLE_PRODUCTS || []).find((p) => p.handle === handle) || null;
-    const data = await shopify(`query ($h: String!) { product(handle: $h) { ${PRODUCT_FIELDS} } }`, { h: handle });
+    const data = await withFields((f) => shopify(`query ($h: String!) { product(handle: $h) { ${f} } }`, { h: handle }));
     return data.product ? fromShopify(data.product) : null;
   }
 
