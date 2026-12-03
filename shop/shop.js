@@ -60,10 +60,11 @@
   function fromShopify(p) {
     const tags = p.tags || [];
     const badgeTag = tags.find((t) => /^badge:/i.test(t));
+    const labelTag = tags.find((t) => /^label:/i.test(t));
     return {
       handle: p.handle,
       title: p.title,
-      kicker: "",
+      kicker: labelTag ? labelTag.replace(/^label:\s*/i, "") : "",
       badge: badgeTag ? badgeTag.replace(/^badge:\s*/i, "") : (p.availableForSale ? "" : "Sold out"),
       descriptionHtml: p.descriptionHtml,
       images: p.images.nodes.map((i) => ({ url: i.url, alt: i.altText || p.title })),

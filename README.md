@@ -75,5 +75,5 @@ Shopify runs behind it (products, prices, payments, orders, customers) through t
 
 - **Until Shopify is connected**, the shop shows the placeholder products in `shop/sample-products.js` with a "Preview" notice, and checkout says it isn't open yet.
 - **To connect it**, put the store address (e.g. `corvidzz.myshopify.com`) and the **public** Storefront access token from Shopify's Headless channel into `shop/config.js`. Never put the private token there. Products, photos and prices then come from Shopify, and the Checkout button opens Shopify's checkout.
-- A product with no photo is drawn as the teal book cover with its title. To show a small ribbon on a product (e.g. "New"), give it a Shopify tag like `badge: New`.
+- A product with no photo is drawn as the teal book cover with its title. To show a small ribbon on a product (e.g. "New"), give it a Shopify tag like `badge: New`. To show a small line above the title (e.g. "The First Issue"), give it a tag like `label: The First Issue`.
 - Where people came from (`?from=instagram` etc.) is sent with each order as the `came_from` note, like the waiting list.
